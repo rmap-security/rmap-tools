@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "request_id": "fixture-request-001",
+  "tool_id": "http-header-review",
+  "tool_version": "0.1.0",
+  "status": "completed",
+  "result": {
+    "observations": [
+      "The supplied synthetic response has a Server header containing ExampleHTTP/1.0."
+    ],
+    "hypotheses": [],
+    "limitations": [
+      "This is a documentation fixture, not a live observation.",
+      "Self-reported headers do not establish software identity or vulnerability."
+    ]
+  },
+  "error": null
+}

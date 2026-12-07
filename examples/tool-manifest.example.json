@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "tool_id": "http-header-review",
+  "tool_version": "0.1.0",
+  "enabled": false,
+  "description": "Planned offline review of captured HTTP headers; no script is implemented yet.",
+  "runtime": "python3",
+  "entrypoint": "scripts/http_header_review.py",
+  "capabilities": {
+    "network": false,
+    "state_changes": false
+  },
+  "limits": {
+    "timeout_ms": 1000,
+    "stdout_max_bytes": 65536,
+    "stderr_max_bytes": 16384
+  },
+  "input_schema": {
+    "type": "object",
+    "required": ["http_response"],
+    "additionalProperties": false,
+    "properties": {
+      "http_response": {
+        "type": "object",
+        "required": ["status", "headers"],
+        "additionalProperties": false,
+        "properties": {
+          "status": {"type": "integer", "minimum": 100, "maximum": 599},
+          "headers": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "object",
+              "required": ["name", "value"],
+              "additionalProperties": false,
+              "properties": {
+                "name": {"type": "string", "maxLength": 256},
+                "value": {"type": "string", "maxLength": 4096}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["observations", "hypotheses", "limitations"],
+    "additionalProperties": false,
+    "properties": {
+      "observations": {"type": "array", "items": {"type": "string"}},
+      "hypotheses": {"type": "array", "items": {"type": "string"}},
+      "limitations": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}
