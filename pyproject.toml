@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rmap-tools"
+dynamic = ["version"]
+description = "Owner-written tools for the rmap defensive assessment harness"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp==2.3.0", "pydantic>=2,<3"]
+
+[project.scripts]
+rmap-tools-mcp = "rmap_tools.server:main"
+
+[project.urls]
+Repository = "https://github.com/rmap-security/rmap-tools"
+
+[tool.setuptools.dynamic]
+version = {attr = "rmap_tools.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

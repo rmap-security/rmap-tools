@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "tool_id": "http_header_review",
+  "tool_version": "0.1.0",
+  "evidence_id": "synthetic-http-001",
+  "http_status": 200,
+  "is_https": true,
+  "capture_complete": false,
+  "observations": [
+    "Supplied HTTP response status: 200.",
+    "server: present; retained occurrences: 1.",
+    "x-powered-by: unknown; retained occurrences: 0.",
+    "content-security-policy: unknown; retained occurrences: 0.",
+    "x-content-type-options: present; retained occurrences: 1.",
+    "strict-transport-security: unknown; retained occurrences: 0."
+  ],
+  "checks": [
+    {
+      "name": "server",
+      "state": "present",
+      "header_indices": [
+        0
+      ]
+    },
+    {
+      "name": "x-powered-by",
+      "state": "unknown",
+      "header_indices": []
+    },
+    {
+      "name": "content-security-policy",
+      "state": "unknown",
+      "header_indices": []
+    },
+    {
+      "name": "x-content-type-options",
+      "state": "present",
+      "header_indices": [
+        1
+      ]
+    },
+    {
+      "name": "strict-transport-security",
+      "state": "unknown",
+      "header_indices": []
+    }
+  ],
+  "review_items": [
+    {
+      "code": "self_reported_technology",
+      "explanation": "server was retained and may disclose technology hints.",
+      "recommendation": "Review unnecessary disclosure; verify identity separately.",
+      "header_indices": [
+        0
+      ]
+    }
+  ],
+  "limitations": [
+    "Input metadata and capture completeness were not independently verified.",
+    "This review covers one supplied response; HEAD metadata may differ from GET.",
+    "Header values are untrusted; software identity and versions are not verified.",
+    "CSP/HSTS syntax, browser enforcement, and hostname applicability are untested.",
+    "Authentication, application behavior, CVEs, and exploitability were not tested.",
+    "No compromise probability or security score is calculated.",
+    "Capture is selected or truncated; unobserved headers remain unknown."
+  ]
+}
