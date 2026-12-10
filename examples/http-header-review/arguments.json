@@ -1,0 +1,13 @@
+{
+  "response": {
+    "evidence_id": "synthetic-http-001",
+    "status": 200,
+    "is_https": true,
+    "collection": "selected",
+    "headers_truncated": false,
+    "headers": [
+      {"name": "Server", "value": "ExampleHTTP/1.0", "truncated": false},
+      {"name": "X-Content-Type-Options", "value": "nosniff", "truncated": false}
+    ]
+  }
+}

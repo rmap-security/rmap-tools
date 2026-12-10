@@ -1,9 +1,11 @@
 # Draft tool interface
 
 This is a proposed interface for future scripts and rmap's future runner. It is
-not an implemented protocol, installed plugin system, or MCP server. The examples
-are disabled documentation fixtures; their proposed script entrypoint is absent.
-The contract may change when the first tool and Rust adapter are implemented.
+not an implemented runner protocol or installed plugin system. The separate
+[local MCP server](mcp-server.md) exposes a diagnostic and an offline HTTP
+review tool; it does not load these legacy examples. The original
+HTTP examples are disabled documentation fixtures whose entrypoint is absent.
+The contract may change when the first working tool and Rust adapter are implemented.
 
 ## Manifest
 
@@ -56,8 +58,16 @@ The example's limits are proposed values, not enforced guarantees. Add offline
 tests for validation, timeouts, malformed/oversized output, nonzero exits, and
 preservation of evidence when the runner is implemented.
 
-## MCP later
+## MCP server scaffold
 
-An MCP adapter could publish the same registered tools for other clients. It
-should reuse the same runner, input/output validation, scope, and evidence rules.
-Do not treat MCP as permission to execute a script or as an execution sandbox.
+The local stdio MCP server exposes `server_info` and `http_header_review`;
+none of the manifest examples or DNS functions are registered. See the
+[server guide](mcp-server.md) and [HTTP review contract](http-header-review.md).
+MCP owns the persistent JSON-RPC exchange over stdin/stdout; do not send the
+single-object-at-EOF script requests described above to the MCP server.
+
+Future Python tools should expose typed inputs/results through the SDK. rmap's
+future client must authorize scope, reserve shared limits, and record evidence
+for manual and model-selected calls. The old runner/manifests remain proposals,
+not a prerequisite to implement a second transport. MCP does not authorize tool
+execution or confine arbitrary Python code.
